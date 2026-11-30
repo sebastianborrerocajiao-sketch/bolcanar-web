@@ -685,6 +685,7 @@ h3{ font-size:var(--fs-h3); line-height:1.15; }
 
 /* ---------- "Conoce más": tarjetas que abren cada segmento ---------- */
 .origin-more{ display:flex; flex-wrap:wrap; gap:6px 26px; margin-top:var(--s-4); }
+.cr-more{ margin-top:var(--s-4); text-align:center; }
 .discover .head-center{ margin-bottom:var(--s-5); }
 .disc-grid{ list-style:none; display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap:12px; max-width:1100px; margin:0 auto; }
 .disc-card{ display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:14px; height:100%; padding:18px 18px 18px 16px;
@@ -2657,6 +2658,7 @@ h3{ letter-spacing:-.006em; }
               <${Reveal} className="origin-more" delay=${0.2}>
                 <a className="link-arrow" href="#recorrido">De la sabana al frasco <span aria-hidden="true">→</span></a>
                 <a className="link-arrow" href="#esencia">Cómo es nuestra miel <span aria-hidden="true">→</span></a>
+                <a className="link-arrow" href="miel-de-acacia.html">Todo sobre la miel de acacia <span aria-hidden="true">→</span></a>
               <//>
             </div>
           </div>
@@ -2800,6 +2802,8 @@ h3{ letter-spacing:-.006em; }
             </div>
             <${Reveal} className="cr-tip" delay=${0.06}>${HexIcon(40)}
               <p><b>¿La prefieres cremosa?</b> Muchas personas la disfrutan cristalizada, untada en pan o arepa.</p><//>
+            ${/* Guía aparte (página propia para Google): miel-cristalizada.html */ ""}
+            <p className="cr-more"><a className="link-arrow" href="miel-cristalizada.html">Guía completa de la miel cristalizada <span aria-hidden="true">→</span></a></p>
           </div>
         </section>`;
     }
@@ -3156,7 +3160,9 @@ h3{ letter-spacing:-.006em; }
               </div>
               <nav aria-label="Pie de página">
                 <p className="foot-h">Explorar</p>
-                <ul className="foot-list">${NAV.map(([id, l]) => html`<li key=${id}><a href=${"#" + id}>${l}</a></li>`)}</ul>
+                <ul className="foot-list">${NAV.map(([id, l]) => html`<li key=${id}><a href=${"#" + id}>${l}</a></li>`)}
+                  <li><a href="miel-de-acacia.html">Guía: miel de acacia</a></li>
+                  <li><a href="miel-cristalizada.html">Guía: miel cristalizada</a></li></ul>
               </nav>
               <div>
                 <p className="foot-h">Contacto</p>

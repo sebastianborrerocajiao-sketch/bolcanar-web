@@ -1,0 +1,79 @@
+/* Páginas de guía (miel-cristalizada.html, miel-de-acacia.html): HTML simple que Google lee sin JavaScript,
+   con los mismos colores y letras de la página principal. */
+:root{ --ink:#211B17; --ink-2:#17120F; --gold:#C99545; --gold-hi:#DDB06A; --amber:#98601F; --ivory:#F5F0E6; --cream:#EFE6D6;
+  --white:#FCFAF6; --fg-2:#5E5246; --line:rgba(152,96,31,.22); --r:18px; --gutter:clamp(18px,4vw,40px); }
+*{ box-sizing:border-box; margin:0; padding:0; }
+html{ -webkit-text-size-adjust:100%; }
+body{ font-family:'DM Sans', system-ui, sans-serif; font-size:1.04rem; line-height:1.7; color:var(--ink); background:var(--ivory); }
+a{ color:#7E4F18; text-underline-offset:3px; }
+a:focus-visible, .btn:focus-visible{ outline:2px solid var(--gold); outline-offset:3px; border-radius:6px; }
+img{ display:block; width:100%; height:auto; }
+
+/* Barra */
+.top{ position:sticky; top:0; z-index:5; background:rgba(23,18,15,.96); color:var(--white); border-bottom:1px solid rgba(201,149,69,.25); }
+.top-in{ max-width:1080px; margin:0 auto; padding:12px var(--gutter); display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.brand{ color:var(--white); text-decoration:none; font-weight:700; letter-spacing:.24em; text-transform:uppercase; font-size:.92rem; display:inline-flex; align-items:center; gap:10px; }
+.brand svg{ width:32px; height:32px; flex:none; }
+.top nav{ display:flex; gap:8px; align-items:center; }
+.btn{ display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:44px; padding:0 20px; border-radius:999px; text-decoration:none;
+  font-size:.74rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; transition:background .25s, border-color .25s, color .25s; }
+.btn-gold{ background:var(--gold); color:var(--ink); } .btn-gold:hover{ background:var(--gold-hi); }
+.btn-ghost{ border:1px solid rgba(221,176,106,.5); color:var(--white); } .btn-ghost:hover{ border-color:var(--gold); background:rgba(201,149,69,.12); }
+.btn-dark{ background:var(--ink); color:var(--white); } .btn-dark:hover{ background:#3a2c22; }
+@media (max-width:560px){ .top .btn-ghost{ display:none; } .btn{ padding:0 16px; } }
+
+/* Portada de la guía */
+.hero{ background:radial-gradient(90% 70% at 85% 0%, rgba(201,149,69,.18), transparent 65%), var(--ink); color:var(--white); }
+.hero-in{ max-width:1080px; margin:0 auto; padding:clamp(40px,7vw,88px) var(--gutter); display:grid; grid-template-columns:1.1fr .9fr; gap:clamp(24px,5vw,64px); align-items:center; }
+.crumbs{ font-size:.8rem; color:#CDBFA8; margin-bottom:18px; } .crumbs a{ color:#E3D8C4; }
+.eyebrow{ display:inline-flex; align-items:center; gap:12px; font-size:.74rem; font-weight:700; letter-spacing:.22em; text-transform:uppercase; color:var(--gold-hi); }
+.eyebrow::before{ content:""; width:28px; height:1px; background:currentColor; opacity:.7; }
+h1, h2, h3{ font-family:'Cormorant Garamond', 'Times New Roman', serif; font-weight:500; line-height:1.08; }
+h1{ font-size:clamp(2.4rem,6vw,4rem); margin:12px 0 16px; }
+h1 em, h2 em{ font-style:italic; color:var(--gold-hi); }
+.hero p.lead{ font-size:1.12rem; color:#E3D8C4; max-width:52ch; }
+.hero .ctas{ display:flex; flex-wrap:wrap; gap:12px; margin-top:26px; }
+.hero figure{ border-radius:var(--r); overflow:hidden; box-shadow:0 30px 60px -30px rgba(0,0,0,.7); }
+@media (max-width:820px){ .hero-in{ grid-template-columns:1fr; } }
+
+/* Contenido */
+main{ max-width:860px; margin:0 auto; padding:clamp(40px,7vw,80px) var(--gutter); }
+section + section{ margin-top:clamp(40px,6vw,64px); }
+h2{ font-size:clamp(1.8rem,4vw,2.5rem); margin-bottom:14px; }
+h2 em{ color:var(--amber); }
+h3{ font-size:1.45rem; margin:22px 0 8px; }
+p + p{ margin-top:12px; }
+p, li{ color:#3F362E; }
+.card{ padding:22px 24px; border:1px solid var(--line); border-radius:var(--r); background:var(--white); }
+.cards{ display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:18px; }
+.cards .card h3{ margin-top:0; }
+@media (max-width:640px){ .cards{ grid-template-columns:1fr; } }
+.steps{ counter-reset:paso; list-style:none; display:flex; flex-direction:column; gap:12px; margin-top:14px; }
+.steps li{ counter-increment:paso; display:grid; grid-template-columns:36px 1fr; gap:10px; }
+.steps li::before{ content:counter(paso); font-family:'Cormorant Garamond', serif; font-style:italic; font-size:1.5rem; line-height:1.2; color:var(--amber); }
+.steps li.warn b{ color:#8E3416; }
+.figure{ margin-top:22px; border-radius:var(--r); overflow:hidden; }
+.figure figcaption{ font-size:.84rem; color:var(--fg-2); padding:8px 2px 0; }
+.facts{ display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:16px; }
+.facts div{ padding:18px 20px; border-left:2px solid var(--gold); background:var(--white); border-radius:0 12px 12px 0; }
+.facts b{ display:block; font-family:'Cormorant Garamond', serif; font-size:1.5rem; font-weight:600; color:var(--amber); line-height:1.1; margin-bottom:4px; }
+@media (max-width:640px){ .facts{ grid-template-columns:1fr; } }
+.prices{ list-style:none; display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:16px; }
+.prices li{ text-align:center; padding:18px 12px; border:1px solid var(--line); border-radius:var(--r); background:var(--white); }
+.prices b{ display:block; font-family:'Cormorant Garamond', serif; font-size:1.9rem; font-weight:600; color:var(--ink); line-height:1; }
+.prices span{ display:block; font-size:.8rem; letter-spacing:.14em; text-transform:uppercase; color:var(--fg-2); margin-top:6px; }
+@media (max-width:520px){ .prices{ grid-template-columns:1fr; } }
+.tip{ margin-top:18px; padding:18px 22px; border-radius:var(--r); background:var(--ink); color:var(--white); }
+.tip p{ color:#E3D8C4; } .tip b{ color:var(--gold-hi); }
+blockquote{ margin-top:18px; padding-left:20px; border-left:2px solid var(--gold); font-family:'Cormorant Garamond', serif; font-style:italic; font-size:clamp(1.4rem,3vw,1.8rem); line-height:1.25; color:var(--ink); }
+
+/* Cierre con compra */
+.buy{ margin-top:clamp(48px,7vw,72px); padding:clamp(26px,5vw,40px); border-radius:24px; text-align:center; color:var(--white);
+  background:radial-gradient(80% 90% at 50% 0%, rgba(201,149,69,.22), transparent 70%), var(--ink); }
+.buy h2{ color:var(--white); } .buy h2 em{ color:var(--gold-hi); }
+.buy p{ color:#E3D8C4; max-width:52ch; margin:0 auto; }
+.buy .ctas{ display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-top:22px; }
+.related{ margin-top:28px; font-size:.95rem; }
+
+footer{ background:var(--ink-2); color:#CDBFA8; text-align:center; padding:26px 18px; font-size:.86rem; }
+footer a{ color:var(--gold-hi); }
